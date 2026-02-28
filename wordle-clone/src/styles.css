@@ -1,0 +1,317 @@
+:root {
+    --bg-color: #f3f3f3;
+    --text-color: #1a1a1a;
+    --cell-border: #d3d6da;
+    --cell-bg: white;
+    --key-bg: #d3d6da;
+    --key-text: #1a1a1a;
+    --correct: #6aaa64;
+    --present: #c9b458;
+    --absent: #787c7e;
+    --shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
+    --header-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f3f3f3;
+    --cell-border: #3a3a3c;
+    --cell-bg: #121213;
+    --key-bg: #818384;
+    --key-text: #f3f3f3;
+    --correct: #538d4e;
+    --present: #b49d3a;
+    --absent: #3a3a3c;
+    --shadow: rgba(255, 255, 255, 0.05) 0 4px 12px;
+    --header-bg: #1f1f1f;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.App {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.game {
+    background: var(--header-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 10px;
+    width: 100%;
+    max-width: 500px;
+    transition: background-color 0.3s;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.game-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.theme-toggle {
+    background: var(--key-bg);
+    border: none;
+    border-radius: 30px;
+    width: 50px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.theme-toggle span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Grid */
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+/* Cell */
+.cell {
+    width: 62px;
+    height: 62px;
+    border: 2px solid var(--cell-border);
+    background-color: var(--cell-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+    color: var(--text-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+.cell.pop {
+    animation: pop 0.1s ease-in-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.cell.flip {
+    animation: flip 0.6s ease-in-out;
+    animation-fill-mode: both;
+}
+
+@keyframes flip {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0deg); }
+}
+
+.cell.correct {
+    background-color: var(--correct);
+    border-color: var(--correct);
+    color: white;
+}
+
+.cell.present {
+    background-color: var(--present);
+    border-color: var(--present);
+    color: white;
+}
+
+.cell.absent {
+    background-color: var(--absent);
+    border-color: var(--absent);
+    color: white;
+}
+
+/* Keyboard */
+.keyboard {
+    margin-top: 24px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.key {
+    background-color: var(--key-bg);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 1 1 auto;
+    min-width: 30px;
+    max-width: 50px;
+    color: var(--key-text);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    transition: all 0.1s ease;
+    text-transform: uppercase;
+}
+
+.key.wide {
+    min-width: 70px;
+    max-width: 80px;
+}
+
+.key:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.key.correct {
+    background-color: var(--correct);
+    color: white;
+}
+
+.key.present {
+    background-color: var(--present);
+    color: white;
+}
+
+.key.absent {
+    background-color: var(--absent);
+    color: white;
+}
+
+/* Message */
+.message {
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--key-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message button {
+    background: var(--correct);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.message button:hover {
+    background: #5a9e54;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1000;
+    animation: toastIn 0.3s ease;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (max-width: 500px) {
+    .cell {
+        width: 48px;
+        height: 48px;
+        font-size: 1.5rem;
+    }
+
+    .key {
+        font-size: 1rem;
+        padding: 10px 0;
+    }
+
+    .game-header h1 {
+        font-size: 1.5rem;
+    }
+
+}
+
+.reset-stats {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background-color: rgb(106, 170, 100);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.reset-stats:hover {
+    background-color: #ff4c4c;
+    transform: scale(1.05);
+}
